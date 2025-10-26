@@ -1,0 +1,22 @@
+# Compiled kernel object files
+*.o
+
+# Compiled user-space executables
+01-hello_user
+
+# Common build directory
+build/
+
+# C/C++ dependency files
+*.d
+
+# IDE/Editor-specific files
+.vscode/
+.ccls-cache/
+
+# Neovim swap and backup files
+*.swp
+*.swo
+*.swb
+*~
+.Session.vim
