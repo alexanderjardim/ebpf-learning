@@ -1,9 +1,10 @@
-# Chapter 1: Hello, eBPF World!
+# Chapter 1: Hello, eBPF World
 
-This is the first "Hello, World!" program for learning eBPF. <br />
-This application demonstrates the fundamental two-part structure of an eBPF program:Kernel-Space Program (01-hello_kern.c): A small C program that is loaded directly into the Linux kernel. <br /> 
+This is the first "Hello, World!" program for learning eBPF.
+
+This application demonstrates the fundamental two-part structure of an eBPF program:Kernel-Space Program (01-hello_kern.c): A small C program that is loaded directly into the Linux kernel. <br />
 It attaches to a kernel function (kprobe) and prints a message to the kernel's trace log every time that function is called. <br />
-User-Space Program (01-hello_user.c): A regular C program that acts as the "loader." It uses the libbpf library to open, load, and attach the kernel-space program. <br /> 
+User-Space Program (01-hello_user.c): A regular C program that acts as the "loader." It uses the libbpf library to open, load, and attach the kernel-space program. <br />
 It then stays running to keep the eBPF program alive.Workflow DiagramThis diagram shows how the user-space and kernel-space programs interact with each other and the operating system. <br />
 
 ```mermaid
@@ -33,6 +34,7 @@ flowchart TD
     style K_O fill:#f9f,stroke:#333,stroke-width:2px
     style U_E fill:#f9f,stroke:#333,stroke-width:2px
 ```
+
 ## Key Concepts
 
 **eBPF Program:** The bytecode that runs in the kernel (from 01-hello_kern.c).
@@ -54,18 +56,21 @@ flowchart TD
 
 Running requires two terminals and root privileges.
 
-In Terminal 1:Run the user-space loader. It will load the eBPF program into the kernel and wait.sudo 
+In Terminal 1:Run the user-space loader. It will load the eBPF program into the kernel and wait.sudo
 ```./01-hello_user```
 
 Output:
+
 ```
+
 Successfully opened BPF object file!
 Successfully loaded BPF object into kernel!
 Successfully attached BPF program! Press Ctrl-C to stop.
-```
 
+```
 
 In Terminal 2:Listen to the kernel's trace pipe to see the output from bpf_printk.
 ```sudo cat /sys/kernel/debug/tracing/trace_pipe```
 
-Now, in Terminal 2, type any command (like ls or pwd). You will see your "Hello, World!" message appear for every new program that is executed.
+Now, in Terminal 2, type any command (like ls or pwd). <br />
+You will see your "Hello, World!" message appear for every new program that is executed.
